@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pygitstats"
+version = "0.1.0"
+description = "метрики и аналитика для опенсорс-мейнтейнеров"
+readme = "README.md"
+authors = [
+    {name = "minam67889-bit", email = "minam67889-bit@users.noreply.github.com"}
+]
+license = {text = "MIT"}
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "click>=8.1",
+    "gitpython>=3.1",
+    "rich>=13",
+]
+
+[project.urls]
+"Source" = "https://github.com/minam67889-bit/pygitstats"
+"Bug Reports" = "https://github.com/minam67889-bit/pygitstats/issues"
+
+[project.scripts]
+pygitstats = "pygitstats.cli:entry"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7",
+    "pytest-cov>=4",
+]
+
+[tool.setuptools.packages.find]
+include = ["pygitstats", "pygitstats.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py310"

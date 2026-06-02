@@ -1,0 +1,16 @@
+__pycache__
+*.pyc
+*.egg-info
+dist
+build
+.venv
+venv
+.pygitstats_*
+report.html
+report.json
+.coverage
+htmlcov
+.vscode
+.idea
+*.swp
+.DS_Store
